@@ -177,8 +177,38 @@ If the benchmark merely reproduces known results, that is useful validation but 
 
 ---
 
-## 8. Immediate next step
+## 8. Implementation milestone: controlled generator
 
-Implement the controlled generator before building a large neural network. The generator should expose independent parameters for geometry and dynamics, produce known ground truth, and support deterministic tests. Only after those tests pass should EIDOLON compare analysis methods.
+The first controlled generator is now implemented in `eidolon/generators/linear_population.py`.
 
-**Current status:** research direction proposed; no new theory claimed; no biological conclusion established.
+Its latent process is:
+
+\[
+ z_{t+1}=A z_t+\epsilon_t,\qquad A=\rho R(\theta),\qquad \epsilon_t\sim\mathcal{N}(0,(1-\rho^2)I).
+\]
+
+The observed population is:
+
+\[
+ x_t=Wz_t+\eta_t,\qquad W=Q\,\mathrm{diag}(s_1,s_2),\qquad Q^TQ=I.
+\]
+
+Here, the rotation angle \(\theta\) changes temporal dynamics while preserving the theoretical stationary latent covariance. The singular values \(s_1,s_2\) change the population covariance geometry while leaving the latent transition matrix unchanged. Observation noise is independently configurable.
+
+The generator returns the activity, latent states, observation map, transition matrix, and theoretical covariance so experiments can compare estimates with known ground truth. It is explicitly a synthetic method-validation system, not a biological model.
+
+**Validation:** the local test suite passed all 12 tests, including deterministic reproducibility, independent geometry/dynamics parameter checks, observation-noise covariance, metric output shapes, and invalid-parameter handling.
+
+## 9. Next computational step
+
+Implement baseline analysis metrics and a small pilot experiment:
+
+1. Estimate population covariance and participation ratio as descriptive geometry measures.
+2. Estimate lag-one cross-covariance and a simple linear dynamical summary.
+3. Compare baseline, geometry-only, dynamics-only, combined-change, and observation-only conditions.
+4. Repeat across random seeds and report uncertainty rather than relying on a single simulation.
+5. Verify that finite-sample estimation error is not mistaken for a true geometry or dynamics change.
+
+Do not introduce a new method until these baselines reveal a specific failure mode worth addressing.
+
+**Current status:** literature scoping committed; controlled generator implemented; 12 unit tests pass locally; no new theory claimed; no biological conclusion established.
