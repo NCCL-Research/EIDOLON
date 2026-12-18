@@ -47,7 +47,7 @@ Reference: [A Neural Manifold View of the Brain (2025)](https://doi.org/10.1038/
 
 Gosztolai and colleagues introduced MARBLE, a geometric deep-learning approach that represents dynamical systems through local flow-field features and supports comparisons across systems. It has been evaluated on simulated systems and neural recordings. This is important prior work: EIDOLON should not simply reimplement MARBLE and call it a new framework.
 
-Reference: [Interpretable Statistical Representations of Neural Population Dynamics and Geometry (2023)](https://scispace.com/papers/interpretable-statistical-representations-of-neural-hhfwoho6).
+Reference: [Interpretable Statistical Representations of Neural Population Dynamics and Geometry (2025 version of record)](https://doi.org/10.1038/s41592-024-02582-2).
 
 Pollock and Jazayeri developed a method for synthesizing recurrent neural networks from task-relevant manifolds and dynamics, demonstrating it on a working-memory task with ring-manifold dynamics.
 
@@ -57,9 +57,7 @@ Reference: [Engineering Recurrent Neural Networks from Task-Relevant Manifolds a
 
 Wakhloo and colleagues developed an analytical account connecting neural population geometry to linear-readout generalization across tasks with shared latent structure, and examined the theory against macaque ventral-stream recordings. This provides a concrete example of how a mathematical theory can connect representational structure to computational performance.
 
-Reference: [Neural Population Geometry and Optimal Coding of Tasks with Shared Latent Structure (2024 preprint)](https://arxiv.org/abs/2409.XXXXX).
-
-> **Bibliographic check required:** The arXiv identifier in the link above is a placeholder and must be replaced with the verified identifier before publication or formal citation. Do not cite this placeholder in a manuscript.
+Reference: [Neural Population Geometry and Optimal Coding of Tasks with Shared Latent Structure (2026)](https://doi.org/10.1038/s41593-025-02183-y). The paper first appeared as a 2024 preprint (https://arxiv.org/abs/2402.16770) and was published in Nature Neuroscience in February 2026.
 
 ---
 
@@ -172,9 +170,10 @@ If the benchmark merely reproduces known results, that is useful validation but 
 2. Chung, S., & Abbott, L. F. (2021). *Neural Population Geometry: An Approach for Understanding Biological and Artificial Neural Networks*. Current Opinion in Neurobiology. https://doi.org/10.1016/j.conb.2021.10.010
 3. Kriegeskorte, N., & Wei, X.-X. (2021). *Neural Tuning and Representational Geometry*. Nature Reviews Neuroscience. https://doi.org/10.1038/s41583-021-00502-3
 4. Gurnani, H., & Cayco Gajic, N. A. (2023). *Signatures of Task Learning in Neural Representations*. Current Opinion in Neurobiology. https://doi.org/10.1016/j.conb.2023.102759
-5. Gosztolai, A., Peach, R. L., Arnaudon, A., et al. (2023). *Interpretable Statistical Representations of Neural Population Dynamics and Geometry*. https://scispace.com/papers/interpretable-statistical-representations-of-neural-hhfwoho6
+5. Gosztolai, A., Peach, R. L., Arnaudon, A., Barahona, M., & Vandergheynst, P. (2025). *Interpretable Statistical Representations of Neural Population Dynamics and Geometry*. Nature Methods. https://doi.org/10.1038/s41592-024-02582-2
 6. Pollock, E., & Jazayeri, M. (2020). *Engineering Recurrent Neural Networks from Task-Relevant Manifolds and Dynamics*. PLOS Computational Biology. https://doi.org/10.1371/journal.pcbi.1008128
 7. Perich, M. G., Narain, D., & Gallego, J. A. (2025). *A Neural Manifold View of the Brain*. Nature Neuroscience. https://doi.org/10.1038/s41593-025-02031-z
+8. Wakhloo, A. J., Slatton, W., & Chung, S. (2026). *Neural Population Geometry and Optimal Coding of Tasks with Shared Latent Structure*. Nature Neuroscience. https://doi.org/10.1038/s41593-025-02183-y
 
 ---
 
