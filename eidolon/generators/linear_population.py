@@ -9,6 +9,7 @@ can be manipulated independently.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 
 import numpy as np
 from numpy.typing import NDArray
@@ -77,12 +78,17 @@ def simulate_population(
         raise ValueError("n_steps must be at least 2")
     if n_units < 2:
         raise ValueError("n_units must be at least 2")
-    if not 0.0 <= rho < 1.0:
-        raise ValueError("rho must satisfy 0 <= rho < 1 for stability")
-    if observation_noise < 0.0:
-        raise ValueError("observation_noise must be non-negative")
-    if len(geometry_scales) != 2 or any(scale <= 0 for scale in geometry_scales):
-        raise ValueError("geometry_scales must contain two positive values")
+    if not math.isfinite(rho) or not 0.0 <= rho < 1.0:
+        raise ValueError("rho must be finite and satisfy 0 <= rho < 1 for stability")
+    if not math.isfinite(angle):
+        raise ValueError("angle must be finite")
+    if not math.isfinite(observation_noise) or observation_noise < 0.0:
+        raise ValueError("observation_noise must be finite and non-negative")
+    if (
+        len(geometry_scales) != 2
+        or any(not math.isfinite(scale) or scale <= 0 for scale in geometry_scales)
+    ):
+        raise ValueError("geometry_scales must contain two finite positive values")
 
     rng = np.random.default_rng(seed)
     observation_map = _make_observation_map(n_units, geometry_scales, basis_seed)
