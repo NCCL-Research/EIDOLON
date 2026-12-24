@@ -118,19 +118,25 @@ def simulate_population(
     )
 
 
-def empirical_covariance(activity: FloatArray) -> FloatArray:
-    """Return sample covariance across time for an array shaped (time, units)."""
+def _validated_activity(activity: FloatArray) -> FloatArray:
+    """Return a finite (time, units) matrix suitable for covariance estimates."""
     values = np.asarray(activity, dtype=float)
     if values.ndim != 2 or values.shape[0] < 2:
         raise ValueError("activity must be a 2-D array with at least two time points")
+    if not np.isfinite(values).all():
+        raise ValueError("activity must contain only finite values")
+    return values
+
+
+def empirical_covariance(activity: FloatArray) -> FloatArray:
+    """Return sample covariance across time for an array shaped (time, units)."""
+    values = _validated_activity(activity)
     centered = values - values.mean(axis=0, keepdims=True)
     return centered.T @ centered / (values.shape[0] - 1)
 
 
 def lag_one_cross_covariance(activity: FloatArray) -> FloatArray:
     """Return Cov(x[t], x[t+1]) using a shared global mean estimate."""
-    values = np.asarray(activity, dtype=float)
-    if values.ndim != 2 or values.shape[0] < 2:
-        raise ValueError("activity must be a 2-D array with at least two time points")
+    values = _validated_activity(activity)
     centered = values - values.mean(axis=0, keepdims=True)
     return centered[:-1].T @ centered[1:] / (values.shape[0] - 1)
