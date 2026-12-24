@@ -1,6 +1,6 @@
 # Citations
 
-All arXiv records and DOIs below were retrieved verbatim via `literature-search-arxiv` on 2026-12-24 and stored in `literature_cache/`. Check each source's license and terms at https://info.arxiv.org/help/api/index.html.
+All arXiv records and DOIs below were retrieved verbatim on 2026-12-24. Check each source's license and terms at https://info.arxiv.org/help/api/index.html.
 
 ## Primary Sources (Verified via arXiv API)
 
