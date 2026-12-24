@@ -79,3 +79,19 @@ def test_empirical_metrics_have_expected_shapes():
 def test_invalid_parameters_raise(kwargs):
     with pytest.raises(ValueError):
         simulate_population(**kwargs)
+
+
+@pytest.mark.parametrize("bad_value", [np.nan, np.inf, -np.inf])
+@pytest.mark.parametrize("estimator", [empirical_covariance, lag_one_cross_covariance])
+def test_covariance_estimators_reject_non_finite_activity(bad_value, estimator):
+    activity = np.ones((4, 3), dtype=float)
+    activity[2, 1] = bad_value
+    with pytest.raises(ValueError, match="finite"):
+        estimator(activity)
+
+
+@pytest.mark.parametrize("bad_shape", [np.ones(3), np.ones((1, 3))])
+@pytest.mark.parametrize("estimator", [empirical_covariance, lag_one_cross_covariance])
+def test_covariance_estimators_reject_invalid_activity_shapes(bad_shape, estimator):
+    with pytest.raises(ValueError, match="2-D array"):
+        estimator(bad_shape)
